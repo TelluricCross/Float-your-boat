@@ -24,6 +24,8 @@ import { startNarrator, stopNarrator, narrate, tickNarrator, narratorWrapUp, bum
 
 const BLOCK_R = S * 0.52; // collision radius of one block
 let run = null, last = 0;
+// Pauses the run while a phone is held upright (see main.js: the 'turn your phone sideways' screen)
+export const halt = { rotate: false };
 
 export function startRun() {
   const set = attached(save.design);
@@ -65,6 +67,7 @@ function loop(now) {
   if (now - last < 1000 / fps - 2) { requestAnimationFrame(loop); return; }
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  if (halt.rotate) { render(run, 0); requestAnimationFrame(loop); return; } // the phone is upright: paused until it's turned sideways
   run.acc += dt;
   while (run.acc >= PHYSICS.STEP) { step(PHYSICS.STEP); run.acc -= PHYSICS.STEP; }
   frame(dt);
