@@ -381,3 +381,15 @@ body.playing .perks,body.playing .mc{touch-action:pan-y;overscroll-behavior:cont
 @keyframes rotPhone{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 .rotbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px;text-align:center;font-weight:800;font-size:14px;background:rgba(10,31,46,.94);color:var(--gold);border-top:2px solid var(--plank)}
 .rotbar[hidden]{display:none}
+
+/* Notches and rounded corners: the page stays clear of them in the menus; during a run the river fills the whole
+   screen and the buttons keep clear of the notch and the home bar */
+body:not(.playing){padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+body.playing .quit,body.playing .kai{right:calc(10px + env(safe-area-inset-right,0px))}
+body.playing .kai{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+body.playing #v-play .quit{bottom:calc(54px + env(safe-area-inset-bottom,0px))}
+body.playing .sndplay{right:calc(108px + env(safe-area-inset-right,0px));bottom:calc(54px + env(safe-area-inset-bottom,0px))}
+body.playing .acts{right:calc(14px + env(safe-area-inset-right,0px))}
+body.playing .padc.steer{left:calc(10px + env(safe-area-inset-left,0px))}
+body.playing .narr{left:calc(12px + env(safe-area-inset-left,0px))}
+@media (max-height:340px){.stick{height:132px;width:70px}.stick .knob{width:46px;height:46px}.stick .ar{font-size:15px}body.playing .padc.steer{bottom:58px}}
